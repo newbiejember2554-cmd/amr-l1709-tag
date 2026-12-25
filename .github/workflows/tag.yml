@@ -1,0 +1,14 @@
+name: tag
+on:
+  push:
+    branches: [alur]
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git push origin HEAD:refs/tags/v3.0.3 || echo "v3.0.3 ditolak"
+          git push origin HEAD:refs/tags/test-3.0.3 && echo "test-3.0.3 diterima"
